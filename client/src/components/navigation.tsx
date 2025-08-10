@@ -1,0 +1,94 @@
+import { useState, useEffect } from "react";
+import { useIsMobile } from "@/hooks/use-mobile";
+
+const navigationItems = [
+  { href: "#home", label: "~/home" },
+  { href: "#experience", label: "./experience" },
+  { href: "#skills", label: "./skills" },
+  { href: "#projects", label: "./projects" },
+  { href: "#achievements", label: "./achievements" },
+  { href: "#contact", label: "./contact" },
+];
+
+export default function Navigation() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const isMobile = useIsMobile();
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (mobileMenuOpen) {
+        setMobileMenuOpen(false);
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [mobileMenuOpen]);
+
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault();
+    const target = document.querySelector(href);
+    if (target) {
+      target.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+    }
+    setMobileMenuOpen(false);
+  };
+
+  return (
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-gh-dark/90 backdrop-blur-sm border-b border-gh-border">
+      <div className="container mx-auto px-6 py-4">
+        <div className="flex items-center justify-between">
+          <div className="font-mono text-terminal-green font-semibold" data-testid="nav-logo">
+            <span className="text-gh-text">$</span> shahriar-rahman
+          </div>
+          
+          {/* Desktop Navigation */}
+          <div className="hidden md:flex space-x-8">
+            {navigationItems.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={(e) => handleNavClick(e, item.href)}
+                className="hover:text-terminal-green transition-colors"
+                data-testid={`nav-link-${item.label.replace(/[~./]/g, '')}`}
+              >
+                {item.label}
+              </a>
+            ))}
+          </div>
+          
+          {/* Mobile Menu Button */}
+          <button
+            className="md:hidden text-gh-text hover:text-terminal-green transition-colors"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            data-testid="mobile-menu-toggle"
+          >
+            <i className={`fas ${mobileMenuOpen ? 'fa-times' : 'fa-bars'}`}></i>
+          </button>
+        </div>
+        
+        {/* Mobile Navigation */}
+        {mobileMenuOpen && (
+          <div className="md:hidden mt-4 pb-4 border-t border-gh-border pt-4">
+            <div className="flex flex-col space-y-3">
+              {navigationItems.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onClick={(e) => handleNavClick(e, item.href)}
+                  className="hover:text-terminal-green transition-colors font-mono"
+                  data-testid={`mobile-nav-link-${item.label.replace(/[~./]/g, '')}`}
+                >
+                  {item.label}
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    </nav>
+  );
+}
