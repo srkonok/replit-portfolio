@@ -4,7 +4,7 @@
 
 This is a professional portfolio website for MD Shahriar Rahman, an AWS Cloud Engineer and Full Stack Developer. The application is built as a modern single-page application showcasing professional experience, skills, projects, achievements, and contact information. The website features a clean, elegant terminal-inspired dark theme that reflects the developer's technical background in DevOps and cloud engineering.
 
-The portfolio includes sections for work experience, technical skills, notable projects, educational background, certifications, awards, and a fully functional contact form with AWS SES email integration. It's designed to provide a comprehensive view of the developer's professional profile with a refined, professional user interface.
+The portfolio includes sections for work experience, technical skills, notable projects, educational background, certifications, awards, a fully functional contact form with AWS SES email integration, and a comprehensive blog platform for sharing DevOps and cloud engineering insights. It's designed to provide a comprehensive view of the developer's professional profile with a refined, professional user interface.
 
 ## Recent Changes (January 2025)
 - **Design Simplification**: Removed complex animations and effects for a cleaner, more elegant appearance
@@ -12,6 +12,9 @@ The portfolio includes sections for work experience, technical skills, notable p
 - **Professional Polish**: Streamlined visual effects while maintaining the DevOps theme
 - **Environment Configuration**: Email credentials now managed through .env file with proper variable names
 - **Production Ready**: Contact system sends professional emails from "Shahriar Rahman" to srkonok20@gmail.com
+- **Blog Platform**: Added comprehensive blog feature with PostgreSQL database for writing about cloud DevOps topics
+- **Content Management**: Full CRUD blog management system with admin interface for creating and editing posts
+- **Navigation Enhancement**: Updated navigation to include blog section with proper routing
 
 ## User Preferences
 
@@ -34,9 +37,10 @@ Preferred communication style: Simple, everyday language.
 - **Development Server**: Custom Vite integration for hot module replacement and seamless development experience
 
 ### Data Storage Solutions
+- **Blog Database**: PostgreSQL database with Drizzle ORM for blog post management
 - **Contact Form**: Email-based contact system using AWS SES
-- **Portfolio Data**: Static content with dynamic contact functionality
-- **No Database**: Portfolio operates without database dependency for simplicity
+- **Portfolio Data**: Static content with dynamic contact and blog functionality
+- **Database Integration**: Neon PostgreSQL for blog content storage and management
 
 ### Contact and Communication
 - **Email Integration**: AWS SES SMTP for contact form submissions

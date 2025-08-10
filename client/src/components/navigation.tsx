@@ -1,18 +1,21 @@
 import { useState, useEffect } from "react";
 import { useIsMobile } from "@/hooks/use-mobile";
+import { Link, useLocation } from "wouter";
 
 const navigationItems = [
-  { href: "#home", label: "~/home" },
-  { href: "#experience", label: "./experience" },
-  { href: "#skills", label: "./skills" },
-  { href: "#projects", label: "./projects" },
-  { href: "#achievements", label: "./achievements" },
-  { href: "#contact", label: "./contact" },
+  { href: "#home", label: "~/home", type: "scroll" },
+  { href: "#experience", label: "./experience", type: "scroll" },
+  { href: "#skills", label: "./skills", type: "scroll" },
+  { href: "#projects", label: "./projects", type: "scroll" },
+  { href: "#achievements", label: "./achievements", type: "scroll" },
+  { href: "#contact", label: "./contact", type: "scroll" },
+  { href: "/blog", label: "./blog", type: "route" },
 ];
 
 export default function Navigation() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const isMobile = useIsMobile();
+  const [location] = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -48,15 +51,26 @@ export default function Navigation() {
           {/* Desktop Navigation */}
           <div className="hidden md:flex space-x-8">
             {navigationItems.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={(e) => handleNavClick(e, item.href)}
-                className="hover:text-terminal-green transition-all duration-300 transform hover:scale-110 hover:glow-green px-2 py-1 rounded"
-                data-testid={`nav-link-${item.label.replace(/[~./]/g, '')}`}
-              >
-                {item.label}
-              </a>
+              item.type === "route" ? (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="hover:text-terminal-green transition-all duration-300 transform hover:scale-110 hover:glow-green px-2 py-1 rounded"
+                  data-testid={`nav-link-${item.label.replace(/[~./]/g, '')}`}
+                >
+                  {item.label}
+                </Link>
+              ) : (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onClick={(e) => handleNavClick(e, item.href)}
+                  className="hover:text-terminal-green transition-all duration-300 transform hover:scale-110 hover:glow-green px-2 py-1 rounded"
+                  data-testid={`nav-link-${item.label.replace(/[~./]/g, '')}`}
+                >
+                  {item.label}
+                </a>
+              )
             ))}
           </div>
           
@@ -75,15 +89,27 @@ export default function Navigation() {
           <div className="md:hidden mt-4 pb-4 border-t border-gh-border pt-4">
             <div className="flex flex-col space-y-3">
               {navigationItems.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  onClick={(e) => handleNavClick(e, item.href)}
-                  className="hover:text-terminal-green transition-colors font-mono"
-                  data-testid={`mobile-nav-link-${item.label.replace(/[~./]/g, '')}`}
-                >
-                  {item.label}
-                </a>
+                item.type === "route" ? (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="hover:text-terminal-green transition-colors font-mono"
+                    data-testid={`mobile-nav-link-${item.label.replace(/[~./]/g, '')}`}
+                  >
+                    {item.label}
+                  </Link>
+                ) : (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    onClick={(e) => handleNavClick(e, item.href)}
+                    className="hover:text-terminal-green transition-colors font-mono"
+                    data-testid={`mobile-nav-link-${item.label.replace(/[~./]/g, '')}`}
+                  >
+                    {item.label}
+                  </a>
+                )
               ))}
             </div>
           </div>
