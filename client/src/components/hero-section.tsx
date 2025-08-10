@@ -46,17 +46,16 @@ export default function HeroSection() {
 
   return (
     <section id="home" className="min-h-screen flex items-center justify-center pt-20 relative overflow-hidden">
-      {/* Animated Background */}
-      <div className="absolute inset-0 opacity-20">
-        <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-terminal-blue/10 rounded-full blur-3xl animate-float"></div>
-        <div className="absolute top-3/4 right-1/4 w-48 h-48 bg-terminal-green/10 rounded-full blur-3xl animate-float" style={{ animationDelay: '2s' }}></div>
-        <div className="absolute bottom-1/4 left-1/2 w-32 h-32 bg-terminal-purple/10 rounded-full blur-3xl animate-float" style={{ animationDelay: '4s' }}></div>
+      {/* Simple Background */}
+      <div className="absolute inset-0 opacity-10">
+        <div className="absolute top-1/4 left-1/4 w-32 h-32 bg-terminal-blue/20 rounded-full blur-2xl"></div>
+        <div className="absolute bottom-1/3 right-1/4 w-24 h-24 bg-terminal-green/20 rounded-full blur-2xl"></div>
       </div>
       
       <div className="container mx-auto px-6 relative z-10">
         <TerminalWindow 
           title="shahriar@portfolio:~$"
-          className="max-w-4xl mx-auto animate-scale-in glass-effect holographic-effect magnetic-hover"
+          className="max-w-4xl mx-auto animate-scale-in"
         >
           <div className="font-mono text-sm">
             <div className="mb-4">

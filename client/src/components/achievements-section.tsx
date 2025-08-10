@@ -64,7 +64,7 @@ export default function AchievementsSection() {
   const { ref, isVisible } = useIntersectionObserver();
 
   return (
-    <section id="achievements" className="py-20 bg-gh-surface holographic-effect" ref={ref}>
+    <section id="achievements" className="py-20 bg-gh-surface" ref={ref}>
       <div className="container mx-auto px-6">
         <h2 className="text-3xl font-bold text-center mb-12 font-mono">
           <span className="text-terminal-green">$</span> cat achievements.md
@@ -81,7 +81,7 @@ export default function AchievementsSection() {
               >
                 <TerminalWindow 
                   title={achievement.type}
-                  className={`${achievement.glowClass} magnetic-hover animate-pulse-glow`}
+                  className={achievement.glowClass}
                 >
                   <div className="text-center">
                     <h3 className={`text-xl font-semibold gradient-text mb-2 flex items-center justify-center gap-2`}>

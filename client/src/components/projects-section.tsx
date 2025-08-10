@@ -59,7 +59,7 @@ export default function ProjectsSection() {
           {projects.map((project, index) => (
             <div 
               key={index}
-              className={`project-card rounded-lg overflow-hidden ${isVisible ? 'animate-scale-in' : ''} neon-border magnetic-hover holographic-effect`}
+              className={`project-card rounded-lg overflow-hidden ${isVisible ? 'animate-scale-in' : ''}`}
               style={{ animationDelay: `${index * 0.2}s` }}
               data-testid={`project-${index}`}
             >

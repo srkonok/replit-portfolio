@@ -106,7 +106,7 @@ export default function ContactSection() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {/* Contact Information */}
             <div className={`${isVisible ? 'animate-slide-in-left' : ''}`}>
-              <TerminalWindow title="contact_info.json" className="glass-effect">
+              <TerminalWindow title="contact_info.json">
                 <div className="space-y-6">
                   {contactInfo.map((info, index) => (
                     <div key={index} className="flex items-center gap-4">
@@ -157,7 +157,7 @@ export default function ContactSection() {
 
             {/* Contact Form */}
             <div className={`${isVisible ? 'animate-slide-in-right' : ''}`} style={{ animationDelay: '0.2s' }}>
-              <TerminalWindow title="send_message.php" className="glass-effect">
+              <TerminalWindow title="send_message.php">
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div>
                     <label className="block text-gh-text font-medium mb-2">
@@ -207,7 +207,7 @@ export default function ContactSection() {
                   <Button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full bg-gradient-to-r from-terminal-green to-green-600 hover:from-green-600 hover:to-terminal-green text-gh-dark font-semibold py-3 px-6 transition-all duration-300 flex items-center justify-center gap-2 transform hover:scale-105 hover:shadow-lg floating-icon"
+                    className="w-full bg-terminal-green hover:bg-green-600 text-gh-dark font-semibold py-3 px-6 transition-all duration-300 flex items-center justify-center gap-2"
                     data-testid="contact-submit-button"
                   >
                     {isSubmitting ? (
