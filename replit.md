@@ -8,9 +8,10 @@ The portfolio includes sections for work experience, technical skills, notable p
 
 ## Recent Changes (January 2025)
 - **Design Simplification**: Removed complex animations and effects for a cleaner, more elegant appearance
-- **Email Integration**: Implemented AWS SES contact form with real email functionality
+- **Email Integration**: Implemented AWS SES contact form with real email functionality using environment variables
 - **Professional Polish**: Streamlined visual effects while maintaining the DevOps theme
-- **Production Ready**: Contact system now sends actual emails to srkonok20@gmail.com
+- **Environment Configuration**: Email credentials now managed through .env file with proper variable names
+- **Production Ready**: Contact system sends professional emails from "Shahriar Rahman" to srkonok20@gmail.com
 
 ## User Preferences
 

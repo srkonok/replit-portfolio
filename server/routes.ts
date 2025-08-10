@@ -6,16 +6,14 @@ import nodemailer from "nodemailer";
 // Create email transporter for AWS SES
 const createEmailTransporter = () => {
   const config = {
-    host: "email-smtp.ap-southeast-1.amazonaws.com",
-    port: 587,
+    host: process.env.MAIL_HOST || "email-smtp.ap-southeast-1.amazonaws.com",
+    port: parseInt(process.env.MAIL_PORT || "587"),
     secure: false,
     auth: {
-      user: process.env.AWS_SMTP_USERNAME || "AKIATI2ZC52IYDA3CUNO",
-      pass: process.env.AWS_SMTP_PASSWORD || "BANXA7AclGsvYFrA5T99nXKtnvDMAsJuCgQ5pODQlHzJ"
+      user: process.env.MAIL_USERNAME || "AKIATI2ZC52IYDA3CUNO",
+      pass: process.env.MAIL_PASSWORD || "BANXA7AclGsvYFrA5T99nXKtnvDMAsJuCgQ5pODQlHzJ"
     }
   };
-  
-  // AWS SES configuration ready
   
   return nodemailer.createTransport(config);
 };
@@ -49,8 +47,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
         // Email to yourself (notification)
         const mailOptions = {
-          from: process.env.FROM_EMAIL || 'srkonok20@gmail.com',
-          to: process.env.TO_EMAIL || 'srkonok20@gmail.com',
+          from: `${process.env.MAIL_FROM_NAME || 'Shahriar Rahman'} <${process.env.MAIL_FROM_ADDRESS || 'srkonok20@gmail.com'}>`,
+          to: process.env.MAIL_FROM_ADDRESS || 'srkonok20@gmail.com',
           subject: `Portfolio Contact: Message from ${name}`,
           html: `
             <h3>New Contact Form Submission</h3>
