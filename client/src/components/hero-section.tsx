@@ -45,11 +45,18 @@ export default function HeroSection() {
   };
 
   return (
-    <section id="home" className="min-h-screen flex items-center justify-center pt-20">
-      <div className="container mx-auto px-6">
+    <section id="home" className="min-h-screen flex items-center justify-center pt-20 relative overflow-hidden">
+      {/* Animated Background */}
+      <div className="absolute inset-0 opacity-20">
+        <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-terminal-blue/10 rounded-full blur-3xl animate-float"></div>
+        <div className="absolute top-3/4 right-1/4 w-48 h-48 bg-terminal-green/10 rounded-full blur-3xl animate-float" style={{ animationDelay: '2s' }}></div>
+        <div className="absolute bottom-1/4 left-1/2 w-32 h-32 bg-terminal-purple/10 rounded-full blur-3xl animate-float" style={{ animationDelay: '4s' }}></div>
+      </div>
+      
+      <div className="container mx-auto px-6 relative z-10">
         <TerminalWindow 
           title="shahriar@portfolio:~$"
-          className="max-w-4xl mx-auto animate-fade-in-up"
+          className="max-w-4xl mx-auto animate-scale-in glass-effect holographic-effect magnetic-hover"
         >
           <div className="font-mono text-sm">
             <div className="mb-4">
@@ -61,8 +68,8 @@ export default function HeroSection() {
             
             <div className="mb-6 text-gh-text-secondary">
               <div className="min-h-[2rem] flex items-center">
-                <span data-testid="typing-text">{currentText}</span>
-                <span className="animate-pulse text-terminal-green ml-1">|</span>
+                <span data-testid="typing-text" className="gradient-text text-2xl font-bold">{currentText}</span>
+                <span className="animate-pulse text-terminal-green ml-1 text-2xl">|</span>
               </div>
             </div>
             
@@ -103,26 +110,26 @@ export default function HeroSection() {
                 href="https://linkedin.com/in/shah-konok" 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="bg-terminal-blue hover:bg-blue-600 text-white px-4 py-2 rounded text-sm transition-colors flex items-center gap-2"
+                className="bg-terminal-blue hover:bg-blue-600 text-white px-6 py-3 rounded-lg text-sm transition-all duration-300 flex items-center gap-2 transform hover:scale-105 hover:shadow-lg floating-icon"
                 data-testid="hero-linkedin"
               >
-                <i className="fab fa-linkedin"></i> LinkedIn
+                <i className="fab fa-linkedin text-lg"></i> LinkedIn
               </a>
               <a 
                 href="https://github.com/srkonok" 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="bg-gh-surface hover:bg-gh-surface-light border border-gh-border text-gh-text px-4 py-2 rounded text-sm transition-colors flex items-center gap-2"
+                className="glass-effect hover:bg-gh-surface-light border border-gh-border text-gh-text px-6 py-3 rounded-lg text-sm transition-all duration-300 flex items-center gap-2 transform hover:scale-105 hover:shadow-lg floating-icon"
                 data-testid="hero-github"
               >
-                <i className="fab fa-github"></i> GitHub
+                <i className="fab fa-github text-lg"></i> GitHub
               </a>
               <button 
                 onClick={downloadCV}
-                className="bg-terminal-green hover:bg-green-600 text-gh-dark px-4 py-2 rounded text-sm font-semibold transition-colors flex items-center gap-2"
+                className="bg-gradient-to-r from-terminal-green to-green-600 hover:from-green-600 hover:to-terminal-green text-gh-dark px-6 py-3 rounded-lg text-sm font-semibold transition-all duration-300 flex items-center gap-2 transform hover:scale-105 hover:shadow-lg animate-pulse-slow floating-icon"
                 data-testid="hero-download-cv"
               >
-                <i className="fas fa-download"></i> Download CV
+                <i className="fas fa-download text-lg"></i> Download CV
               </button>
             </div>
           </div>

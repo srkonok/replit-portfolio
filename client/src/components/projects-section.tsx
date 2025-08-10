@@ -59,7 +59,7 @@ export default function ProjectsSection() {
           {projects.map((project, index) => (
             <div 
               key={index}
-              className={`project-card rounded-lg overflow-hidden ${isVisible ? 'animate-fade-in-up' : ''}`}
+              className={`project-card rounded-lg overflow-hidden ${isVisible ? 'animate-scale-in' : ''} neon-border magnetic-hover holographic-effect`}
               style={{ animationDelay: `${index * 0.2}s` }}
               data-testid={`project-${index}`}
             >
@@ -72,7 +72,7 @@ export default function ProjectsSection() {
               </div>
               
               <div className="p-6">
-                <h3 className="text-lg font-semibold mb-2 text-terminal-blue" data-testid={`project-title-${index}`}>
+                <h3 className="text-lg font-semibold mb-2 gradient-text" data-testid={`project-title-${index}`}>
                   {project.title}
                 </h3>
                 <p className="text-gh-text-secondary text-sm mb-4 leading-relaxed" data-testid={`project-description-${index}`}>
@@ -98,10 +98,10 @@ export default function ProjectsSection() {
                     href={project.liveUrl}
                     target="_blank" 
                     rel="noopener noreferrer"
-                    className="bg-terminal-green hover:bg-green-600 text-gh-dark px-3 py-1 rounded text-sm font-medium transition-colors flex items-center gap-1"
+                    className="bg-gradient-to-r from-terminal-green to-green-600 hover:from-green-600 hover:to-terminal-green text-gh-dark px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 flex items-center gap-2 transform hover:scale-105 hover:shadow-lg floating-icon"
                     data-testid={`project-demo-${index}`}
                   >
-                    <i className={project.liveUrl === "#" ? "fab fa-google-play" : "fas fa-external-link-alt"}></i>
+                    <i className={`${project.liveUrl === "#" ? "fab fa-google-play" : "fas fa-external-link-alt"} text-lg`}></i>
                     {project.liveUrl === "#" ? "Play Store" : "Live Demo"}
                   </a>
                 </div>

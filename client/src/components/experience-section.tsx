@@ -50,7 +50,7 @@ export default function ExperienceSection() {
           {experiences.map((exp, index) => (
             <div 
               key={index}
-              className={`${isVisible ? 'animate-fade-in-up' : ''}`}
+              className={`${isVisible ? 'animate-slide-in-left' : ''}`}
               style={{ animationDelay: `${index * 0.2}s` }}
             >
               <TerminalWindow 
@@ -59,7 +59,7 @@ export default function ExperienceSection() {
                 status={exp.status}
               >
                 <div className="flex flex-col md:flex-row md:items-center justify-between mb-4">
-                  <h3 className="text-xl font-semibold text-terminal-blue" data-testid={`exp-title-${index}`}>
+                  <h3 className="text-xl font-semibold gradient-text" data-testid={`exp-title-${index}`}>
                     {exp.title}
                   </h3>
                   <span className="text-terminal-green font-mono text-sm" data-testid={`exp-period-${index}`}>

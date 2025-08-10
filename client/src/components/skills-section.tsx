@@ -51,7 +51,7 @@ export default function SkillsSection() {
   const { ref, isVisible } = useIntersectionObserver();
 
   return (
-    <section id="skills" className="py-20 bg-gh-surface" ref={ref}>
+    <section id="skills" className="py-20 bg-gh-surface matrix-rain" ref={ref}>
       <div className="container mx-auto px-6">
         <h2 className="text-3xl font-bold text-center mb-12 font-mono">
           <span className="text-terminal-green">$</span> ls -la skills/
@@ -62,12 +62,12 @@ export default function SkillsSection() {
             {skillCategories.map((category, categoryIndex) => (
               <div 
                 key={categoryIndex}
-                className={`${isVisible ? 'animate-fade-in-up' : ''}`}
+                className={`${isVisible ? (categoryIndex % 2 === 0 ? 'animate-slide-in-left' : 'animate-slide-in-right') : ''}`}
                 style={{ animationDelay: `${categoryIndex * 0.2}s` }}
               >
-                <TerminalWindow title={category.filename}>
-                  <h3 className={`text-lg font-semibold mb-4 text-${category.color} flex items-center gap-2`}>
-                    <i className={category.icon}></i> {category.title}
+                <TerminalWindow title={category.filename} className="magnetic-hover holographic-effect">
+                  <h3 className={`text-lg font-semibold mb-4 gradient-text flex items-center gap-2`}>
+                    <i className={`${category.icon} floating-icon`}></i> {category.title}
                   </h3>
                   <div className="space-y-2">
                     {category.skills.map((skill, skillIndex) => (

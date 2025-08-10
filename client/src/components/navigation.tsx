@@ -38,10 +38,10 @@ export default function Navigation() {
   };
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-gh-dark/90 backdrop-blur-sm border-b border-gh-border">
+    <nav className="fixed top-0 left-0 right-0 z-50 glass-effect border-b border-gh-border/50">
       <div className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
-          <div className="font-mono text-terminal-green font-semibold" data-testid="nav-logo">
+          <div className="font-mono text-terminal-green font-semibold gradient-text animate-glow" data-testid="nav-logo">
             <span className="text-gh-text">$</span> shahriar-rahman
           </div>
           
@@ -52,7 +52,7 @@ export default function Navigation() {
                 key={item.href}
                 href={item.href}
                 onClick={(e) => handleNavClick(e, item.href)}
-                className="hover:text-terminal-green transition-colors"
+                className="hover:text-terminal-green transition-all duration-300 transform hover:scale-110 hover:glow-green px-2 py-1 rounded"
                 data-testid={`nav-link-${item.label.replace(/[~./]/g, '')}`}
               >
                 {item.label}

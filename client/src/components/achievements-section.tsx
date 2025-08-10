@@ -64,7 +64,7 @@ export default function AchievementsSection() {
   const { ref, isVisible } = useIntersectionObserver();
 
   return (
-    <section id="achievements" className="py-20 bg-gh-surface" ref={ref}>
+    <section id="achievements" className="py-20 bg-gh-surface holographic-effect" ref={ref}>
       <div className="container mx-auto px-6">
         <h2 className="text-3xl font-bold text-center mb-12 font-mono">
           <span className="text-terminal-green">$</span> cat achievements.md
@@ -76,16 +76,16 @@ export default function AchievementsSection() {
             {achievements.map((achievement, index) => (
               <div 
                 key={index}
-                className={`${isVisible ? 'animate-fade-in-up' : ''}`}
+                className={`${isVisible ? (index % 2 === 0 ? 'animate-slide-in-left' : 'animate-slide-in-right') : ''}`}
                 style={{ animationDelay: `${index * 0.2}s` }}
               >
                 <TerminalWindow 
                   title={achievement.type}
-                  className={achievement.glowClass}
+                  className={`${achievement.glowClass} magnetic-hover animate-pulse-glow`}
                 >
                   <div className="text-center">
-                    <h3 className={`text-xl font-semibold ${index === 0 ? 'text-terminal-green' : 'text-terminal-blue'} mb-2 flex items-center justify-center gap-2`}>
-                      <i className={achievement.headerIcon}></i> {achievement.title}
+                    <h3 className={`text-xl font-semibold gradient-text mb-2 flex items-center justify-center gap-2`}>
+                      <i className={`${achievement.headerIcon} floating-icon`}></i> {achievement.title}
                     </h3>
                     <h4 className={`text-lg font-medium ${index === 0 ? 'text-terminal-blue' : 'text-terminal-green'} mb-2`} data-testid={`achievement-subtitle-${index}`}>
                       {achievement.subtitle}
