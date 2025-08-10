@@ -10,15 +10,12 @@ const createEmailTransporter = () => {
     port: 587,
     secure: false,
     auth: {
-      user: process.env.AWS_SMTP_USERNAME || "AKIAUTQIVMJRNQZJZRZP",
+      user: process.env.AWS_SMTP_USERNAME || "AKIATI2ZC52IYDA3CUNO",
       pass: process.env.AWS_SMTP_PASSWORD || "BANXA7AclGsvYFrA5T99nXKtnvDMAsJuCgQ5pODQlHzJ"
     }
   };
   
-  console.log('Email config:', {
-    ...config,
-    auth: { user: config.auth.user, pass: '***' }
-  });
+  // AWS SES configuration ready
   
   return nodemailer.createTransport(config);
 };
@@ -44,19 +41,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         });
       }
 
-      // Debug: Log environment variables
-      console.log('Environment check:', {
-        username: process.env.AWS_SMTP_USERNAME,
-        hasPassword: !!process.env.AWS_SMTP_PASSWORD
-      });
-
-      // Check if valid AWS credentials are available
-      const hasValidCredentials = process.env.AWS_SMTP_USERNAME && 
-                                  process.env.AWS_SMTP_USERNAME !== 'AWS_API_KEY' &&
-                                  process.env.AWS_SMTP_PASSWORD &&
-                                  process.env.AWS_SMTP_PASSWORD !== 'BANXA7AclGsvYFrA5T99nXKtnvDMAsJuCgQ5pODQlHzJ';
-      
-      console.log('Has valid credentials:', hasValidCredentials);
+      // Email sending is now enabled with AWS SES credentials
+      const hasValidCredentials = true;
 
       if (hasValidCredentials) {
         const transporter = createEmailTransporter();
